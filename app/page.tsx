@@ -1,17 +1,21 @@
-import { mockLogs } from "@/lib/mock";
-import { calculatePlantStatus } from "@/lib/status";
+import { mockPlant, mockLogs } from "@/lib/mock";
+import PlantSummaryCard from "@/components/PlantSummaryCard";
+import LogList from "@/components/LogList";
 
 export default function Dashboard() {
-  console.log("createdAt samples:", mockLogs.slice(0, 3).map(l => l.createdAt));
-
-  console.log(calculatePlantStatus(mockLogs));
   return (
-    <div>
-      <h1 className="text-3xl font-bold text-gray-900 mb-4">대시보드</h1>
-      <p className="text-gray-600">
-        여기에 식물 관리 대시보드 기능이 들어갈 예정입니다. 
-        식물 목록, 물주기 알림, 성장 기록 등을 한눈에 볼 수 있는 화면이 될 예정입니다.
-      </p>
+    <div className="space-y-8">
+      <h1 className="text-3xl font-bold text-gray-900">대시보드</h1>
+
+      <section>
+        <h2 className="text-xl font-semibold text-gray-800 mb-4">요약</h2>
+        <PlantSummaryCard plant={mockPlant} logs={mockLogs} />
+      </section>
+
+      <section>
+        <h2 className="text-xl font-semibold text-gray-800 mb-4">최근 로그</h2>
+        <LogList logs={mockLogs} />
+      </section>
     </div>
   );
 }
