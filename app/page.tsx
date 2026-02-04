@@ -1,8 +1,10 @@
 import { mockLogs } from "@/lib/mock";
+import { calculatePlantStatus } from "@/lib/status";
 
 export default function Dashboard() {
   console.log("createdAt samples:", mockLogs.slice(0, 3).map(l => l.createdAt));
 
+  console.log(calculatePlantStatus(mockLogs));
   return (
     <div>
       <h1 className="text-3xl font-bold text-gray-900 mb-4">대시보드</h1>
