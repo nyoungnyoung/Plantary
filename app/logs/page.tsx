@@ -1,7 +1,36 @@
-import { mockLogs } from "@/lib/mock";
 import LogList from "@/components/LogList";
+import type { PlantLog } from "@/types/plant";
 
-export default function LogsPage() {
+async function getLogs(): Promise<PlantLog[]> {
+  try {
+    // Server Component에서 API 호출
+    // 개발 환경에서는 localhost, 프로덕션에서는 절대 URL 필요
+    const baseUrl =
+      process.env.NODE_ENV === "production"
+        ? process.env.NEXT_PUBLIC_BASE_URL || "https://your-domain.com"
+        : "http://localhost:3000";
+
+    const res = await fetch(`${baseUrl}/api/logs`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to fetch logs");
+    }
+
+    return res.json();
+  } catch (error) {
+    console.error("Error fetching logs:", error);
+    // 에러 발생 시 빈 배열 반환
+    return [];
+  }
+}
+
+export default async function LogsPage() {
+  const logs = await getLogs();
+
+  console.log(logs);
+
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-gray-900">로그 목록</h1>
@@ -23,7 +52,7 @@ export default function LogsPage() {
         </div>
       </div>
 
-      <LogList logs={mockLogs} />
+      <LogList logs={logs} />
     </div>
   );
 }

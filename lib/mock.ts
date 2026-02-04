@@ -88,18 +88,28 @@ export const mockLogs: PlantLog[] = [
 
 /**
  * 로그를 날짜 내림차순으로 정렬 (최신순)
+ * 같은 날짜 내에서는 createdAt 기준으로 정렬
  */
 export function sortLogsByDateDesc(logs: PlantLog[]): PlantLog[] {
   return [...logs].sort((a, b) => {
-    return new Date(b.logDate).getTime() - new Date(a.logDate).getTime();
+    // 먼저 logDate로 정렬
+    const dateDiff = new Date(b.logDate).getTime() - new Date(a.logDate).getTime();
+    if (dateDiff !== 0) return dateDiff;
+    // 같은 날짜면 createdAt으로 정렬 (최신순)
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
   });
 }
 
 /**
  * 로그를 날짜 오름차순으로 정렬 (과거순)
+ * 같은 날짜 내에서는 createdAt 기준으로 정렬
  */
 export function sortLogsByDateAsc(logs: PlantLog[]): PlantLog[] {
   return [...logs].sort((a, b) => {
-    return new Date(a.logDate).getTime() - new Date(b.logDate).getTime();
+    // 먼저 logDate로 정렬
+    const dateDiff = new Date(a.logDate).getTime() - new Date(b.logDate).getTime();
+    if (dateDiff !== 0) return dateDiff;
+    // 같은 날짜면 createdAt으로 정렬 (과거순)
+    return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
   });
 }
